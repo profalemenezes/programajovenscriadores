@@ -8,8 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&display=swap" />
-<link rel="icon" href="assets/logo-jovens-criadores.png" />
-<script src="./ds-base.js"></script>
+<link rel="icon" href="logo-jovens-criadores.png" />
+<link rel="stylesheet" href="styles.css" />
+<script src="_ds_bundle.js"></script>
 <style>
 /* Template scaffolding — page layout and web-scale sizing only; every color,
    font, radius and shadow comes from ../../styles.css. The voice is the
@@ -67,7 +68,7 @@ body {
 .nav a { white-space: nowrap; }
 .nav a[aria-current='location'] { color: var(--color-accent); } /* in-page anchor, not
    a page link — 'location' is the truthful value; carry the component's active ink */
-@media (max-width: 480px) { .nav a { display: none; } } /* phone width: the nav
+@media (max-width: 480px) { .nav a:not(.brand) { display: none; } } /* phone width: the nav
    keeps brand + the one action (layout-only — the component's look is
    untouched); the full link row's min-content crosses narrow-phone widths */
 
@@ -443,7 +444,7 @@ body[data-baselines]::after {
 </head>
 <body>
 <nav class="nav">
-  <a class="brand" href="#projeto" aria-label="Programa Jovens Criadores"><img src="assets/logo-jovens-criadores.png" alt="Programa Jovens Criadores" /></a>
+  <a class="brand" href="#projeto" aria-label="Programa Jovens Criadores"><img src="logo-jovens-criadores.png" alt="Programa Jovens Criadores" /></a>
   <a href="#projeto" aria-current="location">O projeto</a>
   <a href="#oficinas">Oficinas</a>
   <a href="#investimento">Investimento</a>

@@ -1,0 +1,693 @@
+<!-- @template name="Landing" description="A one-page product landing in the system's own voice — an invented product (Pounce: devtools for cats), a lit hero, stat band, feature rows, a blended photograph and a sign-up close" -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jovens Criadores — oficinas de criação para crianças de 6 a 13 anos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&display=swap" />
+<link rel="icon" href="logo-jovens-criadores.png" />
+<link rel="stylesheet" href="styles.css" />
+<script src="_ds_bundle.js"></script>
+<style>
+/* Template scaffolding — page layout and web-scale sizing only; every color,
+   font, radius and shadow comes from ../../styles.css. The voice is the
+   reviewed deck's, re-derived for a scrolling, responsive page (the deck's
+   numbers live at projection scale and never port as-is — see
+   ../../../deck-templates.md for the rules that do).
+
+   THE RHYTHM: text sits on a 28px leading unit (--leading: the 17px body at
+   its ~1.65 web leading), 14px half-step for compact runs. The deck's
+   pixel-seat exactness becomes per-block discipline here: every line-height
+   and block margin is a unit multiple, heads are cap-trimmed (text-box) so
+   block edges are baselines, and the ?baselines/B-key overlay reviews the
+   rhythm — but a fluid page has no 1080px stage, so nothing is seat-pinned.
+   Display sizes step fluidly (clamp); the display header's LEADING is
+   ratio-governed (law #3's ≈1.11) rather than lattice-snapped — the deck's
+   display-block exemption — while its cap-trimmed edges hand clean
+   baselines to the cluster's grid margins. The system's own interface components
+   (nav links, buttons, inputs) keep their styles.css leading and sit off
+   the lattice by design — the rhythm governs the page's text, not the
+   controls — so the ?baselines overlay reads correctly around them.
+
+   THE VOICE (the deck's, unchanged): the lit ground — an accent-tinted
+   bloom from the top right and a black fall-off at the lower left, shade
+   not color — over the flat ground token; full-width rules fade to
+   transparent over 48px a side; short accent marks stay solid; the accent
+   is a line and a glow, never a flood; layouts hug the left edge and leave
+   the right to air; buttons stay outlined; the photograph blends in
+   through the lighten wrapper and stays swappable (image-slot). Inter's
+   measured values carry over verbatim where the machinery ports: optical
+   margins -0.06em where caps lead a display line, quote hang -0.474em,
+   attribution hang -1.267em, tabular figures wherever numbers stand. */
+:root {
+  --leading: 28px;
+  --half: 14px;
+  --edge: clamp(20px, 5vw, 72px);   /* page gutter */
+  --measure: 58ch;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  /* the deck's lit ground at page scale: bloom pinned to the top of the
+     document (not the viewport), fall-off at the foot. At the bloom's peak
+     composite the inks measure text 12.5:1 and accent 4.7:1 (the derivation
+     lives at the deck template's .slide ground rule, ../deck/Deck.dc.html);
+     the page uses the same inks on the same composite or darker */
+  background: #ffffff;
+  text-wrap: pretty; /* inherited: better breaks, no orphans on wrapped blocks */
+}
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 var(--edge); }
+/* the component demo pads the masthead with its own spacing; on the page the
+   masthead's contents take the page gutter and sit on the wrap's text axis
+   (padding-only — full-width paint such as a masthead rule is untouched) */
+.nav { padding-inline: max(var(--edge), calc((100% - 1200px) / 2 + var(--edge))); }
+.nav a { white-space: nowrap; }
+.nav a[aria-current='location'] { color: var(--color-accent); } /* in-page anchor, not
+   a page link — 'location' is the truthful value; carry the component's active ink */
+@media (max-width: 480px) { .nav a:not(.brand) { display: none; } } /* phone width: the nav
+   keeps brand + the one action (layout-only — the component's look is
+   untouched); the full link row's min-content crosses narrow-phone widths */
+
+/* — fading rules (the DS-wide treatment: 1px, transparent over 48px ends) — */
+.rule { height: 2px; border: 0; margin: 0; /* a SECTION separator — the divider
+     token, as the system's own hr and the deck's divider system set it */
+  background: var(--color-divider); }
+
+/* — kicker grammar (the deck's: solid 44px accent dash, uppercase, tnum) — */
+.kicker {
+  position: relative; display: block;
+  font-size: 13px; line-height: var(--half); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--color-accent); font-feature-settings: "tnum" 1;
+  margin: 0 0 calc(var(--leading) - var(--half));
+}
+.kicker::before { content: ""; position: absolute; left: -64px; top: calc(50% - 0.5px);
+  width: 44px; height: 1px; background: var(--color-accent); }
+/* the dash hangs 64px into the gutter; below 1280px the 5vw gutter drops
+   under that hang and the mark would crop at the viewport edge — it folds
+   away rather than cramping (measured: at 1100px the dash clips 9px) */
+@media (max-width: 1280px) { .kicker::before { display: none; } }
+
+/* — hero — */
+.hero { padding: calc(4 * var(--leading)) 0 calc(3 * var(--leading)); }
+.display {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(44px, 6.4vw, 88px);
+  line-height: clamp(49px, 7.13vw, 98px); /* law #3: tight display leading,
+     ratio-governed (≈1.11) rather than lattice-snapped — at mobile no 14px
+     multiple is both tighter than the old 56 and clear of collisions, so
+     the display header carries the deck's display-block exemption: its
+     internal leading follows the ratio, while its cap-trimmed edges still
+     hand clean baselines to the cluster's grid margins */
+  letter-spacing: -0.015em; margin: 0;
+  margin-left: -0.06em; /* optical left alignment — Inter's wide flat-stem bearings;
+     measured for the deck, em-scaled so it holds at any display size. Caps lead here. */
+  text-box: trim-both cap alphabetic;
+}
+/* THE LANDING LAWS (shared by all six systems' landing templates):
+   #1 — a display header breaks per SENTENCE: each sentence starts its own
+   line (.line spans, display:block), never wrapping as one run. A long
+   sentence may still wrap at narrow widths; the law is about where lines
+   BEGIN.
+   #2 — the landing advertises a concrete INVENTED PRODUCT in a real voice,
+   never abstract design-system copy — nocturne's is Pounce, devtools for
+   cats (deadpan professional, cat truths played straight). Each system
+   gets its own product; the design stays the system's, the words sell the
+   product.
+   #3 — spacing is cluster-scoped: display headers take TIGHT leading
+   (≈1.11 here), a text cluster (head, subline, CTAs) holds tight
+   single-unit gaps and reads as one unit, and the generous air lives
+   BETWEEN sections, not inside clusters.
+   #4 — no hero eyebrow: the nav brand already names the product; kickers
+   survive as section wayfinding only. */
+.display .line { display: block; }
+.hero .sub { font-size: 17px; line-height: var(--leading); max-width: var(--measure);
+  margin: calc(1.5 * var(--leading) - 1cap) 0 0; color: var(--color-text);
+  text-box: trim-both cap alphabetic; } /* law #3: the hero is one cluster — but the
+     display's descenders reach ~0.22em (≈19px) below its trimmed baseline edge,
+     so the sub keeps 1.5 units: baseline-to-cap ≈30px clears the descenders
+     with Linear-tight air rather than a collision */
+.hero .row { display: flex; gap: var(--space-3); flex-wrap: wrap; margin-top: var(--leading); } /* law #3: one unit off the subline */
+
+/* — stat band (the deck's hero-figure grammar at web scale) — */
+/* Sits on the deep-indigo section ground — the system's one saturated move,
+   presence at section scale, exactly as the deck's dividers use it (ink
+   derivations at the deck template's .divider rule: paper text on
+   --color-section, the ghosted step for support). The band's figures are
+   the PRODUCT's claims — fiction, played straight (law #2); the design-side
+   measurement that matters here is the label ink's, at .stat-label. */
+.stats { background: linear-gradient(180deg, #FF8B00, #FFBF00);
+  padding: calc(2.5 * var(--leading)) 0; }
+.stats .grid { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: calc(1.5 * var(--leading)) var(--leading); }
+.stat-num { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(36px, 3.6vw, 52px); line-height: calc(2 * var(--leading));
+  color: var(--color-text);
+  margin: 0; margin-left: -0.055em; /* digits lead — the deck's digit-population value */
+  text-box: trim-both cap alphabetic; }
+.stat-label { font-size: 13px; line-height: var(--half); letter-spacing: 0.06em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 80%, transparent); /* measured on the
+     section ground: 5.4:1 flat, 4.7:1 at the glow's peak composite — ≥4.5 at 13px */
+  margin: var(--half) 0 0; }
+
+/* — feature rows (numbered, rule-parted, asymmetric: no equal cards) — */
+.features { padding: calc(3.5 * var(--leading)) 0 calc(2.5 * var(--leading)); } /* law #3: the air lives between sections */
+.feature { display: grid; grid-template-columns: minmax(64px, 160px) minmax(0, 420px) minmax(0, 1fr);
+  gap: var(--leading) clamp(24px, 4vw, 72px); align-items: baseline; /* the number,
+     title and first copy line share one baseline across the row */
+  padding: calc(1.5 * var(--leading)) 0; }
+.feature + .feature { border: 0; position: relative; }
+.feature + .feature::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: var(--color-neutral-400); }
+  /* in-content structural rules take neutral-700, the ink the deck's quadrant
+     crosshairs use — a step above the divider token so the row structure holds
+     beside 24px titles; the page's section separator (.rule) stays on the
+     divider token */
+.f-num { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 15px; line-height: var(--leading); color: var(--color-accent);
+  font-feature-settings: "tnum" 1; margin: 0; text-box: trim-both cap alphabetic; }
+.f-title { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 24px; line-height: var(--leading); letter-spacing: -0.01em;
+  margin: 0; text-box: trim-both cap alphabetic; }
+.f-copy { font-size: 15.5px; line-height: var(--leading); margin: 0;
+  color: color-mix(in srgb, var(--color-text) 78%, transparent);
+  max-width: 52ch; text-box: trim-both cap alphabetic; }
+
+/* — imagery split (the photograph as a grid object, blended, swappable) — */
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--leading) clamp(24px, 5vw, 96px); align-items: center;
+  padding: calc(2 * var(--leading)) 0 calc(3 * var(--leading)); }
+.split-copy .note { font-size: 15.5px; line-height: var(--leading);
+  color: color-mix(in srgb, var(--color-text) 78%, transparent);
+  margin: calc(var(--leading) - 1cap) 0 0; max-width: 48ch; text-box: trim-both cap alphabetic; }
+.split-copy .note + .note { margin-top: calc(1.5 * var(--leading) - 1cap); }
+.split-copy .note.authority { margin-top: calc(2 * var(--leading) - 1cap); }
+.split-solo { grid-template-columns: 1fr; }
+.split-solo .note, .split-solo .authority-card { max-width: 62ch; }
+.split-solo .split-title { max-width: 34ch; }
+.split-title { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 32px; line-height: calc(1.5 * var(--leading)); letter-spacing: -0.012em;
+  margin: 0; text-box: trim-both cap alphabetic; }
+.split-figure { margin: 0; }
+.split-figure image-slot { width: 100%; aspect-ratio: 1600 / 1261; } /* the bundled
+   photograph's natural ratio pins the box, so a swapped image cover-crops
+   into the same frame (cover framing is the component's own); the lighten
+   wrapper blends whatever is swapped in — dark grounds sink away, which is
+   the treatment's intent and the swap caveat the deck documents */
+
+/* — quote (hanging punctuation, measured for Inter) — */
+.quote { padding: calc(2.5 * var(--leading)) 0 calc(3.5 * var(--leading)); }
+.quote blockquote {
+  font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(24px, 2.6vw, 34px); line-height: calc(1.5 * var(--leading));
+  letter-spacing: -0.01em; max-width: 32ch; margin: 0;
+  text-indent: -0.474em; /* hang the opening “ (measured advance in Inter) */
+  text-box: trim-both cap alphabetic;
+}
+.quote figcaption { font-size: 15.5px; line-height: var(--leading);
+  color: color-mix(in srgb, var(--color-text) 64%, transparent);
+  margin: calc(2 * var(--leading) - 1cap) 0 0; /* two grid units below the quote's
+     last baseline — one reads as part of the quote block; the attribution needs air */
+  text-indent: -1.267em; /* hang the leading em-dash + space (measured in Inter) */
+  text-box: trim-both cap alphabetic; }
+
+@media (max-width: 720px) {
+  /* the phone gutter (--edge bottoms out at 20px) is narrower than the hung
+     marks' measured advances, so a hung “ or em-dash would press into or past
+     the viewport edge — seat the quote flush below this width; the hang
+     returns with the wider gutter */
+  .quote blockquote, .quote figcaption { text-indent: 0; }
+}
+
+/* — close / signup — */
+.close { padding: calc(2.5 * var(--leading)) 0 calc(2 * var(--leading)); }
+.close h3 { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 24px; line-height: var(--leading); margin: 0; text-box: trim-both cap alphabetic; }
+.close .sub { font-size: 15.5px; line-height: var(--leading);
+  color: color-mix(in srgb, var(--color-text) 78%, transparent);
+  margin: calc(var(--leading) - 1cap) 0 0; max-width: var(--measure); text-box: trim-both cap alphabetic; }
+.signup { display: flex; gap: var(--space-3); align-items: stretch; max-width: 480px;
+  margin-top: var(--leading); } /* law #3: the close is one cluster */
+.signup .input { flex: 1; }
+.signup .input, .signup .btn { min-height: 36px; } /* one control height floor; the row
+  stretches, so whichever of the pair is taller sets both and they read as one row */
+footer { padding: calc(2 * var(--leading)) 0; font-size: 13px; line-height: var(--leading);
+  color: color-mix(in srgb, var(--color-text) 55%, transparent); }
+
+/* — responsive collapse — */
+/* the feature grid's fixed-max columns (160 + 420 + gaps) crush the copy
+   column in the tablet band, so it collapses earlier than the page */
+@media (max-width: 1080px) {
+  .feature { grid-template-columns: 1fr; gap: var(--half); }
+  .f-copy { max-width: var(--measure); }
+}
+@media (max-width: 720px) {
+  .hero { padding-top: calc(2.5 * var(--leading)); }
+  .stats .grid { grid-template-columns: repeat(2, 1fr); justify-content: start; }
+  .split { grid-template-columns: 1fr; }
+  .split-figure { order: -1; } /* the photograph leads on one column — it blends
+     into the ground either way, and the title stays adjacent to its copy */
+}
+
+/* — brand lockup: the logo's wordmark is deep navy, so on the dark ground it
+   sits on a light plate rather than being tinted or blended — brand art is
+   never recolored */
+.brand { display: inline-flex; align-items: center; text-decoration: none; }
+.brand img { display: block; height: 56px; width: auto; }
+@media (max-width: 600px) { .brand img { height: 42px; } }
+
+/* — page sections added for this landing — */
+.section { padding: calc(2.5 * var(--leading)) 0; }
+.s-title { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: clamp(26px, 3vw, 34px); line-height: calc(1.5 * var(--leading));
+  letter-spacing: -0.012em; margin: 0; max-width: 34ch; text-box: trim-both cap alphabetic; }
+.prose p { font-size: 17px; line-height: var(--leading); max-width: var(--measure);
+  margin: calc(1.5 * var(--leading) - 1cap) 0 0; color: color-mix(in srgb, var(--color-text) 82%, transparent);
+  text-box: trim-both cap alphabetic; }
+.prose p.first { margin-top: calc(1.5 * var(--leading) - 1cap); }
+.prose p strong { color: var(--color-text); font-weight: 600; }
+.micro { font-size: 13px; line-height: var(--leading); letter-spacing: 0.02em;
+  color: color-mix(in srgb, var(--color-text) 60%, transparent); margin: var(--half) 0 0; }
+.pains { list-style: none; padding: 0; margin: calc(1.5 * var(--leading)) 0 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--leading) clamp(24px, 4vw, 72px); }
+.pains li { position: relative; padding-left: 28px; font-size: 15.5px; line-height: var(--leading);
+  color: color-mix(in srgb, var(--color-text) 80%, transparent); max-width: 46ch; }
+.pains li::before { content: ""; position: absolute; left: 0; top: calc(var(--leading) / 2);
+  width: 16px; height: 1px; background: var(--color-accent); }
+.offer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  gap: var(--leading) clamp(24px, 5vw, 72px); margin-top: calc(1.5 * var(--leading)); align-items: start; }
+.incl { list-style: none; padding: 0; margin: 0; }
+.incl li { position: relative; padding-left: 28px; font-size: 15.5px; line-height: var(--leading);
+  color: color-mix(in srgb, var(--color-text) 82%, transparent); }
+.incl li + li { margin-top: var(--half); }
+.incl li::before { content: ""; position: absolute; left: 0; top: calc(var(--leading) / 2 - 3px);
+  width: 7px; height: 7px; border-radius: 50%; background: var(--color-accent); }
+.price { border: 2px solid var(--color-divider); border-radius: var(--radius-md);
+  padding: calc(1.5 * var(--leading)) var(--leading); background: var(--color-surface, transparent); }
+.price dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: var(--half) var(--leading); }
+.price dt { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 62%, transparent); line-height: var(--leading); }
+.price dd { margin: 0; font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 20px; line-height: var(--leading); font-feature-settings: "tnum" 1; text-align: right; }
+.price .hero-price { font-size: 32px; color: var(--color-accent); }
+.objs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--leading) clamp(24px, 4vw, 56px); margin-top: calc(1.5 * var(--leading)); }
+.obj h3 { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 19px; line-height: var(--leading); margin: 0 0 var(--half);
+  color: var(--color-accent-700); text-box: trim-both cap alphabetic; }
+.obj p { font-size: 15.5px; line-height: var(--leading); margin: 0;
+  color: color-mix(in srgb, var(--color-text) 78%, transparent); }
+.faq { margin-top: calc(1.5 * var(--leading)); }
+.faq .qa { padding: calc(1.5 * var(--leading)) 0 0; position: relative; }
+.faq .qa + .qa::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: var(--color-neutral-400); }
+.faq h3 { font-family: var(--font-heading); font-weight: var(--font-heading-weight);
+  font-size: 18px; line-height: var(--leading); margin: 0 0 var(--half); max-width: 44ch; }
+.faq p { font-size: 15.5px; line-height: var(--leading); margin: 0; max-width: 56ch;
+  color: color-mix(in srgb, var(--color-text) 78%, transparent); }
+.proof-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--leading) clamp(16px, 2.5vw, 32px); margin-top: calc(1.5 * var(--leading)); }
+.proof-grid image-slot { width: 100%; aspect-ratio: 4 / 3; }
+.slot { display: inline-block; font-size: 13px; line-height: var(--leading); letter-spacing: 0.04em;
+  padding: 0 8px; border: 1px dashed color-mix(in srgb, var(--color-accent) 55%, transparent);
+  border-radius: var(--radius-sm, 4px); color: var(--color-accent-700); }
+.finale { padding: calc(3 * var(--leading)) 0 calc(2 * var(--leading)); }
+.ps { font-size: 15.5px; line-height: var(--leading); max-width: var(--measure);
+  margin: calc(2 * var(--leading)) 0 0; color: color-mix(in srgb, var(--color-text) 70%, transparent); }
+@media (max-width: 880px) {
+  .pains, .objs, .offer, .proof-grid { grid-template-columns: 1fr; }
+}
+
+/* — tom mais infantil: paleta do logo (azul, amarelo, navy), cantos macios,
+   títulos em uma fonte arredondada. Sobrescreve o essencial do Modernist
+   mantendo a estrutura (grade, réguas, alinhamento à esquerda). — */
+:root {
+  --color-text: #16264a;
+  --color-accent: #1668d6;
+  --color-accent-500: #1668d6;
+  --color-accent-600: #0f55b0;
+  --color-accent-700: #113d80;
+  --color-divider: color-mix(in srgb, #16264a 28%, transparent);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --font-heading: 'Baloo 2', 'Archivo', system-ui, sans-serif;
+  --jc-yellow: #ffc20e;
+  --jc-cream: #fff6dc;
+}
+.btn { border-radius: 999px; }
+.brand img { height: 64px; }
+@media (max-width: 600px) { .brand img { height: 44px; } }
+.kicker { color: var(--color-accent-700); font-weight: 700; }
+.kicker::before { background: var(--jc-yellow); height: 4px; border-radius: 2px; top: calc(50% - 2px); }
+.display, .s-title, .split-title, .f-title, .faq h3, .stat-num, .close h3 { letter-spacing: -0.005em; }
+.pains li { background: var(--jc-cream); border-radius: var(--radius-md);
+  padding: var(--half) var(--leading) var(--half) 46px; color: var(--color-text); max-width: none; }
+.pains li::before { width: 12px; height: 12px; border-radius: 50%; background: var(--jc-yellow);
+  left: 20px; top: calc(var(--leading) / 2 + 1px); }
+.incl li::before { width: 11px; height: 11px; background: var(--jc-yellow);
+  border: 2px solid var(--color-accent); box-sizing: border-box; }
+.f-num { font-size: 22px; color: var(--color-accent); }
+.feature:nth-child(3n) .f-num { color: #e08600; }
+.feature:nth-child(3n+1) .f-num { color: var(--color-accent); }
+.price { border: 2px solid var(--color-accent); background: var(--jc-cream); }
+.price .hero-price { color: var(--color-accent-700); }
+.price .was { color: color-mix(in srgb, var(--color-text) 45%, transparent);
+  font-size: 15px; font-weight: 500; margin-right: 6px; text-decoration-thickness: 1px; }
+.discount-note { font-size: 15px; line-height: var(--leading); margin: var(--leading) 0 0;
+  padding: var(--half) 12px; border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--jc-yellow) 45%, transparent); color: #16264a; }
+.discount-note strong { font-weight: 700; }
+
+/* — a oferta ganha destaque próprio: fundo navy, painel de preço claro em cima — */
+.band-offer { background: #16264a; }
+.band-offer .kicker { color: var(--jc-yellow); }
+.band-offer .kicker::before { background: var(--jc-yellow); }
+.band-offer .s-title { color: #ffffff; }
+.band-offer .card-jc { background: color-mix(in srgb, #ffffff 8%, transparent);
+  border-color: color-mix(in srgb, #ffffff 22%, transparent); }
+.band-offer .incl li { color: color-mix(in srgb, #ffffff 88%, transparent); }
+.band-offer .incl strong { color: var(--jc-yellow); }
+.band-offer .incl li::before { background: var(--jc-yellow); border-color: var(--jc-yellow); }
+.band-offer .price { position: relative; background: #ffffff; border-color: var(--jc-yellow);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28); }
+.price-flag { position: absolute; top: -14px; left: clamp(16px, 4vw, var(--leading));
+  display: inline-block; padding: 4px 14px; border-radius: 999px;
+  background: var(--jc-yellow); color: #16264a; font-family: var(--font-heading);
+  font-weight: 700; font-size: 14px; letter-spacing: 0.01em; }
+.band-offer .price .micro { color: color-mix(in srgb, var(--color-text) 62%, transparent); }
+.band-offer .btn-primary { background: var(--jc-yellow); border-color: var(--jc-yellow); color: #16264a; }
+.band-offer .btn-primary:hover { background: #ffd34d; border-color: #ffd34d; }
+.obj { background: var(--jc-cream); border-radius: var(--radius-md); padding: var(--leading); }
+.obj h3 { color: var(--color-accent-700); }
+.slot { border-radius: 999px; }
+.finale .s-title { color: var(--color-accent-700); }
+
+/* — faixas alternadas + cartões, pensado primeiro para o celular — */
+.band { padding: clamp(32px, 8vw, calc(3 * var(--leading))) 0; }
+.band-white { background: #ffffff; }
+.band-cream { background: var(--jc-cream); }
+.band-blue { background: #eef4fd; }
+.band-navy { background: #16264a; }
+.band-hero { padding-bottom: clamp(24px, 5vw, var(--leading)); }
+.band-hero .hero { padding: 0; }
+.band .hero { padding-top: 0; }
+.band .split { padding: 0; }
+.band .features, .band .section { padding: 0; }
+.cards { display: grid; gap: var(--leading); grid-template-columns: 1fr;
+  margin-top: calc(1.5 * var(--leading)); }
+.card-jc { background: #ffffff; border: 2px solid color-mix(in srgb, var(--color-accent) 18%, transparent);
+  border-radius: var(--radius-md); padding: clamp(16px, 4vw, var(--leading)); }
+.band-white .card-jc { background: var(--jc-cream); border-color: color-mix(in srgb, #e08600 26%, transparent); }
+.card-jc p { font-size: 16px; line-height: var(--leading); margin: 0; max-width: 62ch;
+  color: color-mix(in srgb, var(--color-text) 86%, transparent); }
+.card-jc p + p { margin-top: var(--half); }
+.card-jc strong { color: var(--color-text); }
+.c-title { font-family: var(--font-heading); font-weight: 700; font-size: 19px;
+  line-height: var(--leading); margin: 0 0 var(--half); color: var(--color-accent-700); }
+.authority-card { margin-top: calc(1.5 * var(--leading)); }
+.fcard .f-badge { display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 999px; background: var(--jc-yellow);
+  font-family: var(--font-heading); font-weight: 700; font-size: 17px; color: #16264a;
+  margin-bottom: var(--half); }
+.fcard .f-title { font-size: 19px; line-height: var(--leading); margin: 0 0 var(--half); }
+.fcard .f-copy { font-size: 16px; max-width: none; margin: 0; }
+.obj { border: 2px solid color-mix(in srgb, #e08600 26%, transparent); }
+.pains { margin-top: calc(1.5 * var(--leading)); grid-template-columns: 1fr; }
+.band-white .pains li { background: var(--jc-cream); }
+.offer { grid-template-columns: 1fr; }
+.objs { grid-template-columns: 1fr; }
+.finale-title { font-family: var(--font-heading); font-weight: 700; color: #ffffff;
+  font-size: clamp(28px, 6vw, 46px); line-height: 1.12; letter-spacing: -0.01em;
+  margin: 0; max-width: 26ch; }
+.finale-sub { font-size: 17px; line-height: var(--leading); color: color-mix(in srgb, #ffffff 82%, transparent);
+  max-width: var(--measure); margin: var(--leading) 0 0; }
+.band-navy .row { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--leading); }
+.btn-finale { background: var(--jc-yellow); border-color: var(--jc-yellow); color: #16264a; }
+.btn-finale:hover { background: #ffd34d; border-color: #ffd34d; }
+.band-navy .ps { color: color-mix(in srgb, #ffffff 68%, transparent); }
+.btn { min-height: 48px; display: inline-flex; align-items: center; }
+.mobile-cta { display: none; }
+footer { padding: calc(1.5 * var(--leading)) 0; }
+
+@media (min-width: 760px) {
+  .cards-2, .cards-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .objs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pains { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .offer { grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); }
+}
+@media (min-width: 1000px) {
+  .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .objs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .nav { flex-wrap: wrap; gap: var(--space-2); }
+  .stats .grid { grid-template-columns: repeat(2, 1fr); gap: var(--leading); }
+  .mobile-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    padding: 10px 16px; background: #ffffff;
+    border-top: 2px solid color-mix(in srgb, var(--color-accent) 20%, transparent); }
+  body { padding-bottom: 76px; }
+}
+
+/* Review aid: the 28px rhythm drawn as hairlines (14px half-steps fainter) —
+   debug chrome, toggled by ?baselines or the B key, never part of the look. */
+body[data-baselines] { position: relative; } /* the overlay's containing block —
+   without this the inset:0 pseudo resolves against the viewport-sized initial
+   containing block and the hairlines die after the first screen */
+body[data-baselines]::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom,
+      color-mix(in srgb, var(--color-accent) 35%, transparent) 0 1px,
+      transparent 1px var(--leading)),
+    repeating-linear-gradient(to bottom,
+      transparent 0 var(--half),
+      color-mix(in srgb, var(--color-accent) 16%, transparent) var(--half) calc(var(--half) + 1px),
+      transparent calc(var(--half) + 1px) var(--leading));
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="#projeto" aria-label="Programa Jovens Criadores"><img src="logo-jovens-criadores.png" alt="Programa Jovens Criadores" /></a>
+  <a href="#projeto" aria-current="location">O projeto</a>
+  <a href="#oficinas">Oficinas</a>
+  <a href="#investimento">Investimento</a>
+  <a href="#faq">Dúvidas</a>
+  <button type="button" class="btn btn-primary" onclick="abrirWhatsapp()">Garantir a vaga</button>
+</nav>
+<section class="band band-hero">
+  <div class="wrap">
+  <section class="hero">
+    <h1 class="display"><span class="line">De “só jogando” a criador de verdade:</span> <span class="line">fotografia, vídeo, maker e arte, todo sábado.</span></h1>
+    <p class="sub">Oficinas presenciais de 1h30, todo sábado, para crianças e adolescentes de 6 a 13 anos aprenderem a transformar tempo de tela em criação, imaginação e produção de verdade — com o Professor Alexandre.</p>
+    <div class="row">
+      <button type="button" class="btn btn-primary" data-cta onclick="abrirWhatsapp()">Garantir a vaga da aula inaugural</button>
+      <a class="btn btn-ghost" href="#oficinas">Ver como funciona</a>
+    </div>
+    <p class="micro">Aula inaugural por R$ 20 • 15 vagas, inscrições até 28/08</p>
+  </section>
+  </div>
+</section>
+
+  <section class="stats" aria-label="O programa em números">
+    <div class="wrap">
+      <div class="grid">
+        <div><p class="stat-num">6 a 13</p><p class="stat-label">Anos de idade</p></div>
+        <div><p class="stat-num">1h30</p><p class="stat-label">Por sábado</p></div>
+        <div><p class="stat-num">4</p><p class="stat-label">Meses de programa</p></div>
+        <div><p class="stat-num">R$ 20</p><p class="stat-label">Aula inaugural</p></div>
+      </div>
+    </div>
+  </section>
+
+<section class="band band-cream" id="projeto">
+  <div class="wrap">
+    <span class="kicker">O projeto</span>
+    <h2 class="s-title">O problema não é o celular. É que ninguém nunca mostrou pra essa criança o que dá pra fazer com ele.</h2>
+    <div class="cards cards-3">
+      <div class="card-jc"><p>Todo pai e mãe já viveu essa cena: o celular na mão do filho, os olhos grudados na tela, e aquela sensação de que ali não tem nada acontecendo além de mais um vídeo, mais uma fase de jogo.</p></div>
+      <div class="card-jc"><p>O Jovens Criadores nasceu pra resgatar algo que toda criança tem, mas que vai enfraquecendo sem estímulo: o <strong>CRIAR</strong>. Em oficinas de fotografia, edição, maker e artes, seu filho aprende, na prática, a usar a tecnologia e a imaginação a favor dele — não só como entretenimento, mas como ferramenta de criação, expressão e desenvolvimento.</p></div>
+      <div class="card-jc"><p>Todo sábado, 1h30 de aula presencial. No fim de 4 meses, ele não vai só “ter usado o celular diferente” — vai ter criado coisas de verdade.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-white">
+  <div class="wrap">
+    <span class="kicker">Se você é pai ou mãe</span>
+    <h2 class="s-title">Provavelmente você já sentiu isso:</h2>
+    <ul class="pains">
+      <li>Você já se pegou pedindo pro seu filho “largar esse celular” pela quinta vez no mesmo dia?</li>
+      <li>Aquela sensação de que ele passa horas na tela e não sobra nada disso — nenhum aprendizado, nenhuma criação?</li>
+      <li>Todo dia a mesma preocupação: será que ele está desenvolvendo criatividade ou só consumindo conteúdo passivamente?</li>
+      <li>A culpa de saber que ele fica “estacionado” no jogo enquanto você tenta dar conta da rotina?</li>
+      <li>O medo de que, quanto mais cresce, menos ele brinca, imagina e cria — e mais ele só rola a tela?</li>
+      <li>A vontade de achar uma atividade que realmente prenda a atenção dele, mas que também desenvolva alguma coisa?</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band band-blue" id="solucao">
+  <div class="wrap">
+  <div class="split split-solo">
+    <div class="split-copy">
+      <span class="kicker">A solução</span>
+      <h2 class="split-title">Transformar o tempo de tecnologia em tempo de criação estruturada</h2>
+      <p class="note">Em vez de tirar o celular da mão do seu filho, o projeto ensina ele a usá-lo com propósito — fotografando, editando, criando conteúdo, produzindo. Isso é feito através de oficinas presenciais, aos sábados, guiadas pelo Professor Alexandre — filmmaker, editor, fotógrafo e educador — que estrutura cada encontro para desenvolver uma habilidade criativa diferente.</p>
+      <p class="note">O mecanismo é simples: cada oficina entrega uma competência prática (fotografia, edição, maker, artes), e ao longo dos 4 meses essas competências se somam, criando uma criança mais funcional, mais esperta e mais criativa com a tecnologia — não apesar dela.</p>
+      <div class="card-jc authority-card"><p><strong>Professor Alexandre</strong> — filmmaker, editor e fotógrafo profissional, que leva pra dentro da sala de aula a mesma técnica que usa no mercado.</p></div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="band band-white" id="oficinas">
+  <div class="wrap">
+    <span class="kicker">O que seu filho leva</span>
+    <h2 class="s-title">Seis coisas que ele ganha em quatro meses</h2>
+    <div class="cards cards-3 fcards">
+      <div class="card-jc fcard"><span class="f-badge">01</span><h3 class="f-title">Oficinas de fotografia, edição, maker e artes</h3><p class="f-copy">Seu filho não fica só assistindo: ele sai de cada sábado tendo produzido algo com as próprias mãos.</p></div>
+      <div class="card-jc fcard"><span class="f-badge">02</span><h3 class="f-title">Professor especialista em audiovisual</h3><p class="f-copy">Alexandre é filmmaker, editor e fotógrafo de verdade, então seu filho aprende técnica de quem vive disso, não só teoria.</p></div>
+      <div class="card-jc fcard"><span class="f-badge">03</span><h3 class="f-title">Uso funcional da tecnologia</h3><p class="f-copy">Em vez do celular ser sinônimo de “jogo” ou “distração”, ele vira ferramenta de criação, algo que vai servir pro seu filho a vida inteira.</p></div>
+      <div class="card-jc fcard"><span class="f-badge">04</span><h3 class="f-title">Encontros presenciais semanais</h3><p class="f-copy">Rotina fixa aos sábados, fácil de organizar na agenda da família, sem depender de tela em casa pra “continuar o curso”.</p></div>
+      <div class="card-jc fcard"><span class="f-badge">05</span><h3 class="f-title">Desenvolvimento da criatividade e da imaginação</h3><p class="f-copy">Seu filho volta a criar por criar, sem depender só de conteúdo pronto pra consumir.</p></div>
+      <div class="card-jc fcard"><span class="f-badge">06</span><h3 class="f-title">Ambiente estruturado e guiado</h3><p class="f-copy">Nada de “tempo livre” sem direção: cada oficina tem objetivo e entrega clara.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-offer" id="investimento">
+  <div class="wrap">
+    <span class="kicker">A oferta</span>
+    <h2 class="s-title">O que está incluso no Jovens Criadores</h2>
+    <div class="offer">
+      <div class="card-jc">
+        <ul class="incl">
+          <li>Aula inaugural (apresentação do projeto e primeira vivência)</li>
+          <li>Oficinas presenciais semanais (fotografia, edição, maker, artes)</li>
+          <li>4 meses de programa — 1h30 por sábado</li>
+          <li>Acompanhamento do Professor Alexandre em todos os encontros</li>
+          <li><strong>Desconto exclusivo de 22% na mensalidade</strong> para quem participar da aula inaugural</li>
+          <li>Certificado de participação</li>
+          <li>Mostra final dos trabalhos, com convite pra família</li>
+        </ul>
+      </div>
+      <div class="price">
+        <span class="price-flag">22% de desconto</span>
+        <dl>
+          <dt>Aula inaugural</dt><dd class="hero-price">R$ 20</dd>
+          <dt>Mensalidade com o desconto</dt><dd><s class="was">R$ 90</s> R$ 70/mês</dd>
+          <dt>Programa completo (4 meses)</dt><dd><s class="was">R$ 360</s> R$ 280</dd>
+        </dl>
+        <p class="discount-note">Alunos que participarem da aula inaugural recebem <strong>22% de desconto exclusivo na mensalidade</strong>.</p>
+        <p class="micro">Parcelamento disponível no cartão de crédito</p>
+        <button type="button" class="btn btn-primary btn-block" style="margin-top:var(--leading)" onclick="abrirWhatsapp()">Falar no WhatsApp e garantir a vaga</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-white">
+  <div class="wrap">
+    <span class="kicker">Dúvidas comuns</span>
+    <h2 class="s-title">O que os pais costumam perguntar antes de decidir</h2>
+    <div class="objs">
+      <div class="obj">
+        <h3>“Achei caro...”</h3>
+        <p>Pensa assim: são R$ 90 por mês para 4 sábados de oficina guiada por um profissional de audiovisual — menos de R$ 25 por encontro. É o valor de uma atividade extracurricular, mas com resultado que fica: seu filho sai sabendo criar, não só “participando de mais uma aula”.</p>
+      </div>
+      <div class="obj">
+        <h3>“Meu filho não gosta desse tipo de coisa...”</h3>
+        <p>O Jovens Criadores não é aula tradicional de “sentar e ouvir”. São oficinas práticas, com celular, câmera, mão na massa — o formato que a maioria das crianças de 6 a 13 anos já gosta, só que agora com direção e propósito. Muitos pais se surpreendem com o quanto o filho se solta quando o formato é mão na massa.</p>
+      </div>
+      <div class="obj">
+        <h3>“Não tenho tempo pra levar...”</h3>
+        <p>É só aos sábados, 1h30, uma vez por semana — pensado pra caber na rotina da família sem virar mais uma correria no meio da semana.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-blue">
+  <div class="wrap">
+    <div class="cards cards-2">
+      <div class="card-jc">
+        <span class="kicker">Risco baixo</span>
+        <h3 class="c-title">Comece pela aula inaugural</h3>
+        <p>Por R$ 20 seu filho vive uma primeira oficina completa antes de qualquer decisão sobre o programa de 4 meses.</p>
+      </div>
+      <div class="card-jc">
+        <span class="kicker">Vagas</span>
+        <h3 class="c-title">15 vagas até 28/08</h3>
+        <p>Turma piloto no Espaço de Reforço Escolar MDC. As inscrições fecham no dia 28/08 ou quando as 15 vagas forem preenchidas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-cream" id="faq">
+  <div class="wrap">
+    <span class="kicker">FAQ</span>
+    <h2 class="s-title">Perguntas frequentes</h2>
+    <div class="cards cards-2 faq-cards">
+      <div class="card-jc"><h3 class="c-title">Quanto tempo por semana meu filho vai dedicar?</h3><p>1h30, uma vez por semana, aos sábados. Nada de tarefa em casa ou tempo extra de tela durante a semana.</p></div>
+      <div class="card-jc"><h3 class="c-title">Serve pra criança que nunca teve contato com fotografia, edição ou maker?</h3><p>Sim! As oficinas são pensadas para iniciantes de 6 a 13 anos — o foco é despertar a criatividade, não exigir experiência prévia.</p></div>
+      <div class="card-jc"><h3 class="c-title">E se meu filho for tímido ou não gostar de atividade em grupo?</h3><p>As oficinas têm atividades em dupla, com músicas e brincadeiras — o formato ajuda a criança mais tímida a entrar no ritmo do grupo sem pressão.</p></div>
+      <div class="card-jc"><h3 class="c-title">Como funciona o pagamento?</h3><p>A aula inaugural custa R$ 20. O programa completo tem 4 meses, com mensalidade de R$ 90 (total de R$ 360), parcelável no cartão de crédito.</p></div>
+      <div class="card-jc"><h3 class="c-title">Precisa levar algum material ou equipamento?</h3><p>Apenas o celular. Todo o resto é fornecido nas oficinas.</p></div>
+      <div class="card-jc"><h3 class="c-title">Onde acontecem as oficinas?</h3><p>No Espaço de Reforço Escolar MDC, aos sábados.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-navy" id="inscricao">
+  <div class="wrap">
+    <h2 class="finale-title">Seu filho pode continuar só passando o dedo na tela. Ou pode começar a criar algo com ela.</h2>
+    <p class="finale-sub">Aos sábados, em 1h30, o Jovens Criadores transforma o tempo de tela em fotografia, edição, maker e arte — com um professor que vive disso.</p>
+    <div class="row">
+      <button type="button" class="btn btn-primary btn-finale" onclick="abrirWhatsapp()">Garantir a vaga da aula inaugural — R$ 20</button>
+    </div>
+    <p class="ps"><strong>PS:</strong> O Jovens Criadores começa pela aula inaugural, por apenas R$ 20 — um jeito de baixo risco de ver, na prática, seu filho saindo do “só jogando” pra “criando de verdade”. Como é a primeira turma do projeto, as vagas são limitadas. Garanta a vaga do seu filho antes que a turma feche.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>Jovens Criadores — oficinas presenciais de criação, aos sábados, no Espaço de Reforço Escolar MDC, com o Professor Alexandre.</footer>
+</div>
+
+<div class="mobile-cta">
+  <button type="button" class="btn btn-primary btn-block" onclick="abrirWhatsapp()">Garantir a vaga — R$ 20</button>
+</div>
+<script>
+// CTA — troque o número (formato 55DDDNUMERO) pelo WhatsApp do projeto.
+const WHATSAPP_NUMERO = '5571991235953';
+const WHATSAPP = WHATSAPP_NUMERO
+  ? 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent('Olá! Quero garantir a vaga do meu filho na aula inaugural do Jovens Criadores.')
+  : null;
+addEventListener('DOMContentLoaded', () => {
+  if (WHATSAPP) return;
+  document.querySelectorAll('[data-cta]').forEach((el) => {
+    el.title = 'Falta configurar o número do WhatsApp';
+    el.insertAdjacentHTML('afterend', '<p class="micro" style="color:var(--color-accent-700)">⚠ Configure o número do WhatsApp em WHATSAPP_NUMERO para este botão funcionar.</p>');
+  });
+});
+function abrirWhatsapp() {
+  if (WHATSAPP) window.open(WHATSAPP, '_blank');
+}
+</script>
+<script src="image-slot.js"></script>
+<script>
+// Review aid: baseline-grid overlay — add ?baselines to the URL, or press B to toggle.
+(() => {
+  if (new URLSearchParams(location.search).has('baselines')) document.body.setAttribute('data-baselines', '');
+  addEventListener('keydown', (e) => {
+    const t = e.target;
+    if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+    if ((e.key === 'b' || e.key === 'B') && !e.metaKey && !e.ctrlKey && !e.altKey) document.body.toggleAttribute('data-baselines');
+  });
+})();
+</script>
+</body>
+</html>
